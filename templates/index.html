@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Privacy Monitor Dashboard</h1>
+            <div class="header-actions">
+                <a href="/api/download_report" class="btn-download">Download CSV Report</a>
+                <div class="status-indicator">
+                    <span id="refresh-status">Live Updates Active</span>
+                    <div class="pulse-dot"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Camera Accesses</h3>
+                <p id="stat-cam" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Microphone Accesses</h3>
+                <p id="stat-mic" class="stat-value">0</p>
+            </div>
+            <div class="stat-card danger">
+                <h3>Suspicious Activities</h3>
+                <p id="stat-sus" class="stat-value">0</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="chart-container">
+                <h2>Activity Timeline</h2>
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h2>Recent Activity Logs</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Application</th>
+                            <th>Device</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="team-card"
+            style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div class="team-members">
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">Project Team</h3>
+                <p style="margin: 0; color: #666;">Harshal Nipane (CS23136) and Mansi Tapre (CS23130)</p>
+            </div>
+            <div class="team-details" style="display: flex; gap: 1rem;">
+                <span
+                    style="background: #f0f4f8; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; color: #444;">Topic
+                    ID: T166</span>
+                <span
+                    style="background: #f0f4f8; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; color: #444;">Group
+                    ID: B17</span>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>
